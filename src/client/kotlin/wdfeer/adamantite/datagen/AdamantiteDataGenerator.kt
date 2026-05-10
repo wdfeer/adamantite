@@ -2,7 +2,6 @@ package wdfeer.adamantite.datagen
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider
@@ -21,16 +20,7 @@ object AdamantiteDataGenerator : DataGeneratorEntrypoint {
     override fun onInitializeDataGenerator(generator: FabricDataGenerator) {
         val pack = generator.createPack()
 
-        pack.addProvider { dataOutput, _ ->
-            object : FabricBlockLootTableProvider(dataOutput) {
-                override fun generate() {
-                    addDrop(deepslateAdamantiteOre, adamantiteNugget)
-                    addDrop(deepslateTitaniumOre, titaniumNugget)
-                    addDrop(adamantiteBlock, adamantiteBlock)
-                    addDrop(titaniumBlock, titaniumBlock)
-                }
-            }
-        }
+        pack.addProvider(::BlockLootTableProvider)
 
         pack.addProvider { dataOutput, _ ->
             object : FabricModelProvider(dataOutput) {
