@@ -1,7 +1,7 @@
 plugins {
     id 'fabric-loom' version "${loom_version}"
     id 'maven-publish'
-    id "org.jetbrains.kotlin.jvm" version "2.2.20"
+    id "org.jetbrains.kotlin.jvm" version "2.5.0"
 }
 
 version = project.mod_version
@@ -12,17 +12,19 @@ base {
 }
 
 repositories {
-    repositories {
-        maven {
-            name = 'Modrinth'
-            url = 'https://api.modrinth.com/maven'
-            content {
-                includeGroup 'maven.modrinth'
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
             }
+        }
+        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
+        filter {
+            includeGroup "maven.modrinth"
         }
     }
 }
-
 loom {
     splitEnvironmentSourceSets()
 
@@ -51,9 +53,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     modImplementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
 
-    dependencies {
-        modImplementation "maven.modrinth:ranged-weapon-api:${project.ranged_weapon_api_version}"
-    }
+    modImplementation "maven.modrinth:AqaIIO6D:7VQ4OHzQ"
 }
 
 processResources {
