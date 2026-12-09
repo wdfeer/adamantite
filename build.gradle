@@ -51,9 +51,8 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     modImplementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
 
-    dependencies {
-        modImplementation "maven.modrinth:ranged-weapon-api:${project.ranged_weapon_api_version}"
-    }
+    // Ranged Weapon API 3.0.0+1.21.1-fabric
+    modImplementation "maven.modrinth:AqaIIO6D:D23XVjUe"
 }
 
 processResources {
@@ -88,7 +87,7 @@ jar {
     inputs.property "archivesName", project.base.archivesName
 
     from("LICENSE") {
-        rename { "${it}_${inputs.properties.archivesName}"}
+        rename { "${it}_${inputs.properties.archivesName}" }
     }
 }
 
