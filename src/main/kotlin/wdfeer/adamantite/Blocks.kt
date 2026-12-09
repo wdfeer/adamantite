@@ -6,18 +6,22 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
 import net.fabricmc.fabric.api.`object`.builder.v1.block.FabricBlockSettings
 import net.minecraft.block.Block
 import net.minecraft.block.Blocks
+import net.minecraft.block.ExperienceDroppingBlock
 import net.minecraft.item.BlockItem
 import net.minecraft.item.Item
 import net.minecraft.item.ItemGroups
 import net.minecraft.registry.Registries
 import net.minecraft.registry.Registry
+import net.minecraft.util.math.intprovider.UniformIntProvider
 
-val deepslateAdamantiteOre = Block(
-    FabricBlockSettings.create().hardness(Blocks.DEEPSLATE_DIAMOND_ORE.hardness)
+val deepslateAdamantiteOre = ExperienceDroppingBlock(
+    FabricBlockSettings.create().hardness(Blocks.DEEPSLATE_DIAMOND_ORE.hardness),
+    UniformIntProvider.create(3, 7), // same as diamond ore
 ).register("deepslate_adamantite_ore")
 
-val deepslateTitaniumOre = Block(
-    FabricBlockSettings.create().hardness(Blocks.DEEPSLATE_DIAMOND_ORE.hardness)
+val deepslateTitaniumOre = ExperienceDroppingBlock(
+    FabricBlockSettings.create().hardness(Blocks.DEEPSLATE_DIAMOND_ORE.hardness),
+    UniformIntProvider.create(3, 7), // same as diamond ore
 ).register("deepslate_titanium_ore")
 
 val adamantiteBlock = Block(
@@ -36,12 +40,14 @@ private fun Block.register(name: String): Block {
 }
 
 fun initBlocks() {
-    ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register { content: FabricItemGroupEntries ->
-        content.add(deepslateAdamantiteOre)
-        content.add(deepslateTitaniumOre)
-    }
-    ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register { content: FabricItemGroupEntries ->
-        content.add(adamantiteBlock)
-        content.add(titaniumBlock)
-    }
+    ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL)
+        .register { content: FabricItemGroupEntries ->
+            content.add(deepslateAdamantiteOre)
+            content.add(deepslateTitaniumOre)
+        }
+    ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
+        .register { content: FabricItemGroupEntries ->
+            content.add(adamantiteBlock)
+            content.add(titaniumBlock)
+        }
 }
