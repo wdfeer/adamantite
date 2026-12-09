@@ -15,7 +15,6 @@ import net.minecraft.loot.provider.number.ConstantLootNumberProvider
 import net.minecraft.predicate.NumberRange
 import net.minecraft.predicate.item.EnchantmentPredicate
 import net.minecraft.predicate.item.ItemPredicate
-import net.minecraft.registry.RegistryKeys
 import wdfeer.adamantite.*
 
 class BlockLootTableProvider(
