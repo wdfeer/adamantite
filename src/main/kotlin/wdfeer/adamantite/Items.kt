@@ -229,7 +229,7 @@ fun initItems() {
             FabricItemSettings().maxCount(1).maxDamage(930),
             RangedConfig(
                 RangedConfig.CROSSBOW.damage,
-                RangedConfig.CROSSBOW.pull_time_bonus - 5,
+                RangedConfig.CROSSBOW.pull_time_bonus - 0.25f,
                 RangedConfig.CROSSBOW.velocity_bonus
             )
         ) { Ingredient.ofItems(adamantiteIngot) }.register("adamantite_crossbow")
